@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header Block -->
+    <div class="mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+            <a href="/company/{{ company.id }}" class="btn btn-sm btn-outline-secondary mb-2">
+                <i class="bi bi-arrow-left"></i> Back to Profile
+            </a>
+            <h2 class="fw-bold text-dark mb-0">AI Business Impact Assessment</h2>
+            <p class="text-muted mb-0">Analyzing manual overhead vs. SalesGenie AI automation for <strong>{{ company.company_name }}</strong>.</p>
+        </div>
+        <div>
+            <button class="btn btn-dark" onclick="window.print()">
+                <i class="bi bi-printer me-2"></i>Export PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Impact Financial Summary Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-danger-subtle text-danger h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-uppercase fw-bold opacity-75 mb-1" style="font-size: 0.75rem;">Traditional Manual Cost</h6>
+                    <h2 class="fw-bold font-monospace mb-2">${{ "{:,.2f}".format(analysis.before_cost) }}</h2>
+                    <p class="small mb-0 opacity-75">Spent on manual lookup, technographic scraping, and custom outbound drafts.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-success-subtle text-success h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-uppercase fw-bold opacity-75 mb-1" style="font-size: 0.75rem;">Optimized AI Operation Cost</h6>
+                    <h2 class="fw-bold font-monospace mb-2">${{ "{:,.2f}".format(analysis.after_cost) }}</h2>
+                    <p class="small mb-0 opacity-75">Calculated using automation loops, set intersections, and dynamic pipelines.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-dark text-white h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-uppercase fw-bold text-warning mb-1" style="font-size: 0.75rem;">Projected Net Capital Gain</h6>
+                    <h2 class="fw-bold font-monospace text-success mb-2">+${{ "{:,.2f}".format(analysis.net_gain) }}</h2>
+                    <p class="small mb-0 opacity-75 text-muted">Capital saved per sales cycle, directly lowering acquisition overhead.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deep Dive Comparison Table -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0 text-dark">Process Optimization Ledger</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th style="width: 30%;">Operational Area</th>
+                        <th class="text-danger" style="width: 35%;"><i class="bi bi-x-circle-fill me-2"></i>Manual Baseline (Loss State)</th>
+                        <th class="text-success" style="width: 35%;"><i class="bi bi-check-circle-fill me-2"></i>SalesGenie AI (Gain State)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Profile Evaluation Speed</strong></td>
+                        <td>
+                            <span class="text-danger fw-semibold">45 - 90 minutes</span>
+                            <small class="d-block text-muted">Manual tracking of stack configurations, tools, and updates.</small>
+                        </td>
+                        <td>
+                            <span class="text-success fw-semibold">&lt; 1 Second</span>
+                            <small class="d-block text-muted">A Decision Tree model classifies potential target companies instantly.</small>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Technographic Validation</strong></td>
+                        <td>
+                            <span class="text-danger fw-semibold">Unverified guessing</span>
+                            <small class="d-block text-muted">Sales reps manually guess stack overlap and platform compatibility.</small>
+                        </td>
+                        <td>
+                            <span class="text-success fw-semibold">Set-Based Overlap ({{ alignment_percent }}%)</span>
+                            <small class="d-block text-muted">Perfect tech alignment score extracted via program logic.</small>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pitch Formulation</strong></td>
+                        <td>
+                            <span class="text-danger fw-semibold">Spammy template batching</span>
+                            <small class="d-block text-muted">Sending identical cold outreach, leading to low response rates.</small>
+                        </td>
+                        <td>
+                            <span class="text-success fw-semibold">Automated Pitch Synthesis</span>
+                            <small class="d-block text-muted">Unique hook tailored dynamically to target stakeholder profiles.</small>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

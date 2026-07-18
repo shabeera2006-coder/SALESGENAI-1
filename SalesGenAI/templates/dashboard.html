@@ -1,0 +1,120 @@
+<!-- SalesGenAI/templates/dashboard.html -->
+{% extends "base.html" %}
+{% block title_header %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-body">
+                <h6>Total Companies</h6>
+                <h3>{{ stats.total_companies }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card" style="border-left-color: #10b981;">
+            <div class="card-body">
+                <h6>Total Leads</h6>
+                <h3>{{ stats.total_leads }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card" style="border-left-color: #f59e0b;">
+            <div class="card-body">
+                <h6>Pipeline Revenue</h6>
+                <h3>${{ "{:,.0f}".format(stats.revenue) }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card" style="border-left-color: #ef4444;">
+            <div class="card-body">
+                <h6>Hot Leads (Score 80+)</h6>
+                <h3>{{ stats.hot_leads }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card h-100">
+            <div class="card-header">Lead Pipeline Health</div>
+            <div class="card-body">
+                <canvas id="pipelineChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header">Top Companies by Value</div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    {% for comp in top_companies %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a href="{{ url_for('company_details', id=comp.id) }}" class="text-decoration-none fw-bold">{{ comp.name }}</a>
+                        <span class="badge bg-primary rounded-pill">${{ "{:,.0f}".format(comp.total_value or 0) }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">Recent Activities</div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Lead</th>
+                            <th>Company</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for act in activities %}
+                        <tr>
+                            <td><span class="badge bg-secondary">{{ act.type }}</span></td>
+                            <td>{{ act.description }}</td>
+                            <td>{{ act.title }}</td>
+                            <td>{{ act.company_name }}</td>
+                            <td>{{ act.date }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const ctx = document.getElementById('pipelineChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Hot Leads', 'Warm Leads', 'Cold Leads'],
+            datasets: [{
+                label: 'Lead Count',
+                data: [{{ stats.hot_leads }}, {{ stats.warm_leads }}, {{ stats.cold_leads }}],
+                backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6'],
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } }
+        }
+    });
+</script>
+{% endblock %}

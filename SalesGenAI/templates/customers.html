@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid px-0 animated-fade-in">
+
+    <!-- PAGE HEADER SECTION -->
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+        <div>
+            <h2 class="fw-bold text-dark mb-0.5 tracking-tight">Customer Tracking Pipeline</h2>
+            <p class="text-muted small mb-0">Track customer success metrics, lifetime account value ($CLV$), and deployment health parameters linked across business clusters.</p>
+        </div>
+        <button class="btn btn-primary fw-semibold px-3 py-2 rounded-2 shadow-sm" data-bs-toggle="modal" data-bs-target="#addCustomerModal">
+            <i class="bi bi-person-plus me-1.5"></i> Add Account Customer
+        </button>
+    </div>
+
+    <!-- MAIN CUSTOMER DIRECTORY CARD -->
+    <div class="crm-card bg-white overflow-hidden">
+        <div class="p-3 border-bottom bg-light-subtle">
+            <div class="input-group input-group-sm w-25">
+                <span class="input-group-text bg-white text-muted border-end-0"><i class="bi bi-search"></i></span>
+                <input type="text" id="customerSearchInput" class="form-control border-start-0 bg-white" placeholder="Filter customer tracking ledger...">
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-premium align-middle mb-0" id="customerTrackingTable">
+                <thead>
+                    <tr>
+                        <th>Customer / Node Stakeholder</th>
+                        <th>Parent Enterprise Account</th>
+                        <th>Department &amp; Designation</th>
+                        <th>Lifetime Value ($CLV$)</th>
+                        <th>Engagement Score</th>
+                        <th>Account Satisfaction</th>
+                        <th>Last Interaction</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cust in customers %}
+                    <tr>
+                        <td>
+                            <div>
+                                <span class="fw-bold text-dark d-block text-search-target">{{ cust.customer_name }}</span>
+                                <small class="text-muted d-block font-monospace" style="font-size: 0.75rem;">
+                                    <i class="bi bi-envelope me-1"></i>{{ cust.email }}
+                                </small>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-light text-dark border px-2.5 py-1.5 font-monospace tracking-tight small">
+                                <i class="bi bi-building me-1 text-primary"></i>{{ cust.company_name }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="fw-semibold text-dark d-block small">{{ cust.designation }}</span>
+                            <small class="text-muted d-block text-uppercase tracking-wider" style="font-size: 0.68rem;">{{ cust.department }}</small>
+                        </td>
+                        <td>
+                            <span class="fw-bold text-success font-monospace small">${{ "{:,.2f}".format(cust.clv or 0.0) }}</span>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="progress flex-grow-1" style="height: 6px; min-width: 60px; border-radius: 10px;">
+                                    <div class="progress-bar {% if cust.engagement_score >= 80 %}bg-success{% elif cust.engagement_score >= 60 %}bg-warning{% else %}bg-danger{% endif %}" 
+                                         role="progressbar" style="width: {{ cust.engagement_score }}%;"></div>
+                                </div>
+                                <span class="fw-bold text-dark small font-monospace">{{ cust.engagement_score }}%</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge badge-premium {% if cust.satisfaction == 'High' %}badge-cold{% elif cust.satisfaction == 'Medium' %}badge-warm{% else %}badge-hot{% endif %} px-2.5">
+                                {{ cust.satisfaction }} Health
+                            </span>
+                        </td>
+                        <td>
+                            <small class="text-secondary font-monospace d-block"><i class="bi bi-clock me-1"></i>{{ cust.last_interaction or 'No touchpoints' }}</small>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- DATA ONBOARDING MODAL OVERLAY -->
+<div class="modal fade" id="addCustomerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-3">
+            <div class="modal-header bg-primary text-white p-3">
+                <h5 class="modal-title fw-bold" style="font-size: 1rem;"><i class="bi bi-person-badge me-1.5"></i> Link Customer Stakeholder Node</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('add_customer') }}">
+                <div class="modal-body p-4">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Select Parent Target Account Matrix</label>
+                            <select name="company_id" class="form-select" required>
+                                <option value="" disabled selected>Choose company workspace...</option>
+                                {% for c in companies %}
+                                    <option value="{{ c.id }}">{{ c.company_name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Full Customer Name</label>
+                            <input type="text" name="customer_name" class="form-control" required placeholder="e.g. Jane Foster">
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Corporate Designation</label>
+                            <input type="text" name="designation" class="form-control" required placeholder="e.g. Chief Product Architect">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Target Operational Department</label>
+                            <input type="text" name="department" class="form-control" required placeholder="e.g. Platform Operations Engineering">
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Secure Contact Email</label>
+                            <input type="email" name="email" class="form-control" required placeholder="jane@targetaccount.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Direct Line Phone</label>
+                            <input type="text" name="phone" class="form-control" required placeholder="+1-555-0192">
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold">Assigned Baseline $CLV$</label>
+                            <input type="number" step="0.01" name="clv" class="form-control" placeholder="150000.00" value="0.00">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold">Engagement Velocity Ranking (%)</label>
+                            <input type="number" name="engagement_score" class="form-control" min="0" max="100" placeholder="85" value="75">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold">Satisfaction State Matrix</label>
+                            <select name="satisfaction" class="form-select">
+                                <option value="High">High Retention Index</option>
+                                <option value="Medium">Medium Attrition Alert State</option>
+                                <option value="Low">Low Operational Defection Hazard</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Verified Corporate Purchase Licensing History Trace</label>
+                        <input type="text" name="purchase_history" class="form-control" placeholder="e.g. Multi-cluster API Compute Node Subscription Tier-2">
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label small fw-bold">Internal Stakeholder Characterization &amp; Behavioral Notes</label>
+                        <textarea name="notes" class="form-control" rows="3" placeholder="Log technical integration alignment profiles, operational goals, or sentiment notes..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light p-2.5">
+                    <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-sm btn-primary px-3">Commit Trace Instance</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- RE-OPTIMIZED DISPATCH FILTER ENGINE -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchField = document.getElementById('customerSearchInput');
+    const tableRows = document.querySelectorAll('#customerTrackingTable tbody tr');
+
+    searchField.addEventListener('input', function() {
+        const query = this.value.toLowerCase().trim();
+        tableRows.forEach(row => {
+            const labelText = row.querySelector('.text-search-target').innerText.toLowerCase();
+            row.style.display = labelText.includes(query) ? '' : 'none';
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!-- SalesGenAI/templates/reports.html -->
+{% extends "base.html" %}
+{% block title_header %}Reporting & Analytics{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-file-earmark-bar-graph"></i> Standard Reports</div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0">Pipeline by Stage</h6>
+                            <small class="text-muted">Breakdown of all active leads across sales stages.</small>
+                        </div>
+                        <i class="bi bi-download text-primary"></i>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0">Revenue Forecast Q3</h6>
+                            <small class="text-muted">AI-predicted closing amounts for upcoming quarter.</small>
+                        </div>
+                        <i class="bi bi-download text-primary"></i>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0">Team Activity Logs</h6>
+                            <small class="text-muted">Volume of calls, emails, and meetings.</small>
+                        </div>
+                        <i class="bi bi-download text-primary"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

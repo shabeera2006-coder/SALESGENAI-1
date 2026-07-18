@@ -1,0 +1,33 @@
+<!-- SalesGenAI/templates/activities.html -->
+{% extends "base.html" %}
+{% block title_header %}Activity Log{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">Global Activities</div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Related Lead</th>
+                    <th>Company</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for act in activities %}
+                <tr>
+                    <td><span class="badge bg-primary">{{ act.type }}</span></td>
+                    <td>{{ act.description }}</td>
+                    <td class="text-muted">{{ act.lead_title }}</td>
+                    <td class="fw-bold">{{ act.company_name }}</td>
+                    <td>{{ act.date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!-- SalesGenAI/templates/ai_analysis.html -->
+{% extends "base.html" %}
+{% block title_header %}AI Market Analysis{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white"><i class="bi bi-robot"></i> Global AI Insights</div>
+            <div class="card-body">
+                <h4 class="fw-bold text-primary">Industry Trend: Generative AI Adoption</h4>
+                <p>Based on our database of top AI companies, enterprise adoption is accelerating. Platform integrations and automated reasoning are driving up average contract values by 34%.</p>
+                <hr>
+                <div class="row mt-4">
+                    <div class="col-md-4 text-center">
+                        <i class="bi bi-graph-up-arrow display-4 text-success mb-2"></i>
+                        <h5>+45% Conversion</h5>
+                        <p class="text-muted small">AI-assisted lead scoring improves overall win rates.</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <i class="bi bi-stopwatch display-4 text-warning mb-2"></i>
+                        <h5>-80% Response Time</h5>
+                        <p class="text-muted small">Automated follow-ups drop SLA times dramatically.</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <i class="bi bi-pie-chart display-4 text-info mb-2"></i>
+                        <h5>92% Forecast Accuracy</h5>
+                        <p class="text-muted small">Predictive modeling eliminates pipeline guesswork.</p>
+                    </div>
+                </div>
+                <div class="alert alert-info mt-4">
+                    <i class="bi bi-info-circle-fill"></i> Select a specific company from the <a href="{{ url_for('companies') }}">Companies</a> tab to view localized, deep-dive AI business impact metrics.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

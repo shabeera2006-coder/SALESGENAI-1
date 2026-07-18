@@ -1,0 +1,201 @@
+<!-- SalesGenAI/templates/company_details.html -->
+{% extends "base.html" %}
+{% block title_header %}Company Intelligence: {{ company.name }}{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card h-100">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-building"></i> Company Overview</span>
+                <span class="badge bg-primary">Premium Intel</span>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-6 mb-3">
+                        <small class="text-muted d-block">Industry</small>
+                        <strong>{{ company.industry }}</strong>
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                        <small class="text-muted d-block">Website</small>
+                        <a href="https://{{ company.website }}" target="_blank">{{ company.website }}</a>
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                        <small class="text-muted d-block">Estimated Revenue</small>
+                        <strong>{{ company.revenue }}</strong>
+                    </div>
+                    <div class="col-sm-6 mb-3">
+                        <small class="text-muted d-block">Employees</small>
+                        <strong>{{ company.employees }}</strong>
+                    </div>
+                    <div class="col-sm-6">
+                        <small class="text-muted d-block">Location</small>
+                        <strong>{{ company.location }}</strong>
+                    </div>
+                    <div class="col-sm-6">
+                        <small class="text-muted d-block">Total Pipeline</small>
+                        <strong class="text-success fs-5">${{ "{:,.0f}".format(pipeline_value) }}</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 text-center">
+            <div class="card-header"><i class="bi bi-bullseye"></i> Circular Lead Score</div>
+            <div class="card-body d-flex flex-column justify-content-center align-items-center">
+                <div class="progress-circle mb-3" style="--value: {{ avg_score }};" data-score="{{ avg_score }}"></div>
+                <p class="text-muted mb-0">Average account health score driven by AI predictive analytics.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white"><i class="bi bi-lightning-charge"></i> AI Lead Analysis & Recommendations</div>
+            <div class="card-body">
+                <h5 class="fw-bold">Executive Summary</h5>
+                <p>{{ analysis.executive_summary }}</p>
+                <hr>
+                <h5 class="fw-bold text-primary">AI Recommendation</h5>
+                <div class="p-3 bg-light rounded border-start border-primary border-4">
+                    <i class="bi bi-robot me-2 text-primary"></i> {{ analysis.ai_recommendation }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-success text-white"><i class="bi bi-graph-up-arrow"></i> Business Impact Metrics</div>
+            <div class="card-body p-0">
+                <table class="table table-bordered mb-0 text-center">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>Business KPI</th>
+                            <th class="text-danger">Before SalesGenAI</th>
+                            <th class="text-success">After SalesGenAI</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold text-start">Lead Conversion</td>
+                            <td>{{ analysis.lead_conversion_before }}</td>
+                            <td class="fw-bold text-success">{{ analysis.lead_conversion_after }}</td>
+                            <td><span class="badge bg-success">Improved</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-start">Response Time</td>
+                            <td>{{ analysis.response_time_before }}</td>
+                            <td class="fw-bold text-success">{{ analysis.response_time_after }}</td>
+                            <td><span class="badge bg-success">Reduced</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-start">Sales Productivity</td>
+                            <td>{{ analysis.sales_productivity_before }}</td>
+                            <td class="fw-bold text-success">{{ analysis.sales_productivity_after }}</td>
+                            <td><span class="badge bg-success">Increased</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-start">Pipeline Visibility</td>
+                            <td>{{ analysis.pipeline_visibility_before }}</td>
+                            <td class="fw-bold text-success">{{ analysis.pipeline_visibility_after }}</td>
+                            <td><span class="badge bg-success">Improved</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-start">Customer Satisfaction</td>
+                            <td>{{ analysis.customer_satisfaction_before }}</td>
+                            <td class="fw-bold text-success">{{ analysis.customer_satisfaction_after }}</td>
+                            <td><span class="badge bg-success">Increased</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-start">Forecast Accuracy</td>
+                            <td>{{ analysis.forecast_accuracy_before }}</td>
+                            <td class="fw-bold text-success">{{ analysis.forecast_accuracy_after }}</td>
+                            <td><span class="badge bg-success">Improved</span></td>
+                        </tr>
+                        <tr class="table-success">
+                            <td class="fw-bold text-start">Revenue Growth</td>
+                            <td colspan="2" class="fw-bold fs-5">{{ analysis.revenue_growth }}</td>
+                            <td><i class="bi bi-arrow-up-circle-fill text-success fs-4"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4 h-100">
+            <div class="card-header"><i class="bi bi-people"></i> Contacts</div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    {% for contact in contacts %}
+                    <li class="list-group-item">
+                        <div class="fw-bold">{{ contact.name }}</div>
+                        <div class="text-muted small">{{ contact.title }}</div>
+                        <div class="small"><i class="bi bi-envelope"></i> {{ contact.email }} | <i class="bi bi-telephone"></i> {{ contact.phone }}</div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card mb-4 h-100">
+            <div class="card-header"><i class="bi bi-funnel"></i> Active Leads & Sales Pipeline</div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Value</th>
+                            <th>Stage</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for lead in leads %}
+                        <tr>
+                            <td>{{ lead.title }}</td>
+                            <td class="text-success fw-bold">${{ "{:,.0f}".format(lead.value) }}</td>
+                            <td><span class="badge bg-info text-dark">{{ lead.stage }}</span></td>
+                            <td><span class="badge bg-{{ 'success' if lead.score >= 80 else 'warning' }}">{{ lead.score }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-clock-history"></i> Activity Timeline</div>
+            <div class="card-body">
+                <div class="timeline">
+                    {% for act in activities %}
+                    <div class="timeline-item">
+                        <div class="fw-bold text-primary">{{ act.type }} <span class="text-muted fw-normal small ms-2">{{ act.date }}</span></div>
+                        <div class="text-dark">{{ act.description }}</div>
+                    </div>
+                    {% endfor %}
+                    {% if not activities %}
+                    <p class="text-muted">No recent activities found.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

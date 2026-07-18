@@ -1,0 +1,29 @@
+<!-- SalesGenAI/templates/leads.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card-header">All Leads</div>
+    <div class="card-body p-0">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Stage</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lead in leads %}
+                <tr>
+                    <td>{{ lead.title }}</td>
+                    <td><span class="badge bg-info">{{ lead.status }}</span></td>
+                    <td>{{ lead.stage }}</td>
+                    <td>${{ lead.value }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
